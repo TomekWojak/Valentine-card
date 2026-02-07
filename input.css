@@ -95,6 +95,14 @@
 		right: 10%;
 	}
 }
+@keyframes scaling {
+	from {
+		transform: scale(1);
+	}
+	to {
+		transform: scale(1.2);
+	}
+}
 .element {
 	position: absolute;
 	animation: zigzag 3s linear infinite;
