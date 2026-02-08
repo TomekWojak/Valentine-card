@@ -15,7 +15,11 @@ const handleNoBtn = (e) => {
 
 	if (counter === 4) {
 		noBtn.classList.add("element");
-		text.textContent = "Przycisk już się poddał. Ja nie.” 💘";
+		setTimeout(changeBtn, 2000);
+		setTimeout(() => {
+			noBtn.style.display = "none";
+		}, 2500);
+		text.textContent = "I tak wiesz, jaka jest odpowiedź ❤️";
 	} else if (counter === 1) {
 		text.textContent = "Ej… na pewno? 🥺";
 	} else if (counter === 2) {
@@ -36,7 +40,19 @@ const audio = document.getElementById("clickSound");
 yesBtn.addEventListener("click", (e) => {
 	handleYesBtn(e);
 	setTimeout(() => {
+		document.querySelector(".finalbox").classList.add("active");
 		audio.currentTime = 0;
 		audio.play();
 	}, 500);
+	setTimeout(() => {
+		document.querySelector(".finalbox").classList.remove("active");
+	}, 5000);
 });
+
+const changeBtn = () => {
+	yesBtn.style.width = "100%";
+	yesBtn.style.height = "100%";
+	yesBtn.style.left = "0";
+	yesBtn.style.bottom = "0";
+	yesBtn.style.fontSize = "5rem";
+};
